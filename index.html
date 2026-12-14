@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>강사·코디 인적사항</title>
+<style>
+:root{--ink:#14213d;--sub:#5b6577;--line:#dfe3ea;--bg:#eef1f6;--acc:#2f5bd3;--ok:#1e7a46}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);font:16px/1.55 -apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink)}
+.top{background:linear-gradient(135deg,#14213d,#2f5bd3);color:#fff;padding:22px 18px 46px}
+.top .t{max-width:520px;margin:0 auto} .top small{opacity:.8;font-size:13px;letter-spacing:.02em}
+.top h1{font-size:23px;margin:6px 0 6px} .top p{margin:0;font-size:14px;opacity:.9}
+.w{max-width:520px;margin:-30px auto 0;padding:0 14px 110px}
+.c{background:#fff;border-radius:16px;padding:16px 16px 18px;margin-bottom:12px;box-shadow:0 1px 3px rgba(20,33,61,.06)}
+.h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin-bottom:6px}
+.h b{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px;align-items:center;justify-content:center}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px} .h+label{margin-top:4px}
+.s{color:var(--sub);font-size:13px;font-weight:400}
+input,select,textarea{width:100%;font:inherit;padding:12px 13px;border:1.5px solid var(--line);border-radius:11px;background:#fbfcfe;min-height:48px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);background:#fff;box-shadow:0 0 0 3px rgba(47,91,211,.12)}
+input[readonly]{background:#f1f3f7;color:#3b4456}
+textarea{min-height:70px;resize:vertical} .row{display:flex;gap:10px} .row>div{flex:1;min-width:0}
+.ph{display:flex;gap:10px;margin-top:6px} .ph label.up{flex:1;margin:0;border:2px dashed #c4cbd8;border-radius:14px;padding:14px 8px;text-align:center;font-weight:700;cursor:pointer;min-height:120px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;background:#fafbfd}
+.ph label.up.done{border-style:solid;border-color:var(--ok);background:#f2faf5}
+.ph .ic{font-size:26px;line-height:1} .ph img{max-width:100%;max-height:96px;border-radius:8px;margin-top:6px}
+.ph input{display:none}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#39414f;margin:0;font-weight:400}
+.agree input{width:24px;height:24px;min-height:0;flex:0 0 24px;margin-top:1px;accent-color:var(--acc)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(238,241,246,.96);padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.bar .in{max-width:520px;margin:0 auto}
+button{width:100%;font:inherit;font-weight:800;padding:16px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-size:17px;min-height:54px}
+button:disabled{opacity:.55} .msg{text-align:center;margin-top:8px;font-weight:600;font-size:14px} .err{color:#b3261e}
+.done{text-align:center;padding:48px 16px;font-size:20px;font-weight:800;background:#fff;border-radius:16px}
+.done .big{font-size:44px;display:block;margin-bottom:8px}
+.lock{font-size:12px;color:var(--sub);text-align:center;margin-top:6px}
+</style></head><body><div class="top"><div class="t"><small>찾아가는 학교 컨설팅 · 대구 4개교</small><h1>강사·코디 인적사항</h1><p>강사료·자문료 서류에만 씁니다. 한 번만 적으시면 서류는 대표 코디가 채웁니다. (약 3분)</p></div></div><div class="w">
+<div id="bad" hidden>
+  <div class="done"><span class="big">🔗</span>링크가 맞지 않습니다.<br><span class="s">받은 링크를 그대로 눌러 주세요.</span></div>
+</div><div id="app" hidden>
+<div id="f">
+<div class="c">
+  <div class="h"><b>1</b>누구신가요</div>
+  <label>성함</label>
+  <select id="name"><option value="">선택해 주세요</option></select>
+  <div class="row"><div><label>소속</label><input id="org"></div><div style="flex:.55"><label>직위</label><input id="pos"></div></div>
+</div>
+<div class="c">
+  <div class="h"><b>2</b>연락처·주소</div>
+  <label>주민등록번호</label><input id="rrn" inputmode="numeric" placeholder="000000-0000000" maxlength="14">
+  <div class="row"><div><label>휴대전화</label><input id="phone" inputmode="tel" placeholder="010-0000-0000"></div>
+  <div><label>사무실 전화 <span class="s">(없으면 비움)</span></label><input id="office" inputmode="tel"></div></div>
+  <label>이메일</label><input id="email" inputmode="email">
+  <label>주소</label><input id="addr">
+</div>
+<div class="c">
+  <div class="h"><b>3</b>입금 계좌·약력</div>
+  <div class="row"><div style="flex:.6"><label>은행</label><input id="bank"></div><div><label>계좌번호</label><input id="acct" inputmode="numeric"></div></div>
+  <label>예금주</label><input id="holder">
+  <label>약력 <span class="s">(한두 줄, 예: ○○초 교사, AI 선도교사)</span></label><textarea id="career"></textarea>
+</div>
+<div class="c">
+  <div class="h"><b>4</b>사본 사진 <span class="s">휴대폰으로 찍어 올리면 됩니다</span></div>
+  <div class="ph">
+    <label class="up" id="idl"><span class="ic">🪪</span>신분증<span class="s">주민증 또는 면허증</span><input type="file" id="idf" accept="image/*"><img id="idp" hidden></label>
+    <label class="up" id="bkl"><span class="ic">🏦</span>통장<span class="s">계좌번호 보이는 면</span><input type="file" id="bkf" accept="image/*"><img id="bkp" hidden></label>
+  </div>
+</div>
+<div class="c"><label class="agree"><input type="checkbox" id="agree"><span>강사료·자문료 지급과 소득 신고를 위한 사업단 제출 서류 작성에 위 정보를 쓰는 데 동의합니다. 서류 제출과 지급이 끝나면 지웁니다.</span></label></div>
+<div class="bar"><div class="in"><button id="go">보내기</button><div id="msg" class="msg"></div><div class="lock">🔒 보낸 내용은 대표 코디만 볼 수 있습니다</div></div></div>
+</div>
+<script>
+const API="https://script.google.com/macros/s/AKfycbz9U7pDkJLatuiZ95h6Q46qzU3DTyOUgPC6s3ukAtswKwFVn2sORILJUTPdKT8eo0k/exec"; const KEY=new URLSearchParams(location.search).get("k")||""; const $=id=>document.getElementById(id); const img={id:"",bk:""}; let PEOPLE=[];
+fetch(API+"?action=people&k="+encodeURIComponent(KEY),{credentials:"omit"}).then(r=>r.json()).then(r=>{
+  if(!r.ok){$("bad").hidden=false;return}
+  PEOPLE=r.people; $("app").hidden=false;
+  PEOPLE.forEach(p=>{const o=document.createElement("option");o.textContent=p[0];$("name").appendChild(o)});
+}).catch(()=>{$("bad").hidden=false});
+$("name").onchange=()=>{const n=$("name").value; const p=PEOPLE.find(x=>x[0]===n); if(!p)return; $("org").value=p[1];$("pos").value=p[2]; if(!$("holder").value)$("holder").value=n};
+$("rrn").oninput=e=>{let v=e.target.value.replace(/\D/g,"").slice(0,13); e.target.value=v.length>6?v.slice(0,6)+"-"+v.slice(6):v};
+function shrink(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.85))};im.src=r.result};r.readAsDataURL(file)}
+[["idf","idp","id","idl"],["bkf","bkp","bk","bkl"]].forEach(([f,p,k,l])=>$(f).onchange=e=>{const file=e.target.files[0]; if(!file)return; shrink(file,u=>{img[k]=u;$(p).src=u;$(p).hidden=false;$(l).classList.add("done")})});
+$("go").onclick=()=>{
+  const d={key:KEY,agree:$("agree").checked,idImg:img.id,bankImg:img.bk};
+  ["name","org","pos","rrn","phone","office","email","addr","bank","acct","holder","career"].forEach(k=>d[k]=$(k).value);
+  $("go").disabled=true;$("msg").className="msg";$("msg").textContent="보내는 중…";
+  const fail=m=>{$("go").disabled=false;$("msg").className="msg err";$("msg").textContent=m};
+  fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)})
+   .then(r=>r.json()).then(r=>{ if(!r.ok) return fail(r.error||"보내지 못했습니다. 다시 눌러 주세요.");
+     document.querySelector(".bar").remove();$("f").innerHTML='<div class="done"><span class="big">✅</span>'+r.msg+'</div>';scrollTo(0,0)})
+   .catch(()=>fail("인터넷 연결을 확인하고 다시 눌러 주세요."));
+};
+</script>
+</div>
+</div></body></html>
