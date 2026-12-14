@@ -38,7 +38,7 @@ button:disabled{opacity:.55} .msg{text-align:center;margin-top:8px;font-weight:6
   <div class="h"><b>1</b>누구신가요</div>
   <label>성함</label>
   <select id="name"><option value="">선택해 주세요</option></select>
-  <div class="row"><div><label>소속</label><input id="org"></div><div style="flex:.55"><label>직위</label><input id="pos"></div></div>
+  <input type="hidden" id="org"><input type="hidden" id="pos"><p id="who" class="s" style="margin:8px 2px 0" hidden></p>
 </div>
 <div class="c">
   <div class="h"><b>2</b>연락처·주소</div>
@@ -71,7 +71,7 @@ fetch(API+"?action=people&k="+encodeURIComponent(KEY),{credentials:"omit"}).then
   PEOPLE=r.people; $("app").hidden=false;
   PEOPLE.forEach(p=>{const o=document.createElement("option");o.textContent=p[0];$("name").appendChild(o)});
 }).catch(()=>{$("bad").hidden=false});
-$("name").onchange=()=>{const n=$("name").value; const p=PEOPLE.find(x=>x[0]===n); if(!p)return; $("org").value=p[1];$("pos").value=p[2]; if(!$("holder").value)$("holder").value=n};
+$("name").onchange=()=>{const n=$("name").value; const p=PEOPLE.find(x=>x[0]===n); if(!p)return; $("org").value=p[1];$("pos").value=p[2]; $("who").textContent="소속: "+p[1]+" · "+p[2]; $("who").hidden=false; if(!$("holder").value)$("holder").value=n};
 $("rrn").oninput=e=>{let v=e.target.value.replace(/\D/g,"").slice(0,13); e.target.value=v.length>6?v.slice(0,6)+"-"+v.slice(6):v};
 function shrink(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.85))};im.src=r.result};r.readAsDataURL(file)}
 function take(file,p,k,l){ if(!file)return;
