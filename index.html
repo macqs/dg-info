@@ -78,7 +78,7 @@ function shrink(file,cb){const r=new FileReader();r.onload=()=>{const im=new Ima
 $("go").onclick=()=>{
   const d={key:KEY,agree:$("agree").checked,idImg:img.id,bankImg:img.bk};
   ["name","org","pos","rrn","phone","office","email","addr","bank","acct","holder","career"].forEach(k=>d[k]=$(k).value);
-  $("go").disabled=true;$("msg").className="msg";$("msg").textContent="보내는 중…";
+  $("go").disabled=true;$("msg").className="msg";$("msg").textContent="보내는 중… 사진이 올라가는 데 30초~1분 걸릴 수 있어요. 창을 닫지 말아 주세요.";
   const fail=m=>{$("go").disabled=false;$("msg").className="msg err";$("msg").textContent=m};
   fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)})
    .then(r=>r.json()).then(r=>{ if(!r.ok) return fail(r.error||"보내지 못했습니다. 다시 눌러 주세요.");
