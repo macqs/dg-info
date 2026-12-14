@@ -4,9 +4,9 @@
 :root{--ink:#14213d;--sub:#5b6577;--line:#dfe3ea;--bg:#eef1f6;--acc:#2f5bd3;--ok:#1e7a46}
 *{box-sizing:border-box} body{margin:0;background:var(--bg);font:16px/1.55 -apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink)}
 .top{background:linear-gradient(135deg,#14213d,#2f5bd3);color:#fff;padding:22px 18px 46px}
-.top .t{max-width:520px;margin:0 auto} .top small{opacity:.8;font-size:13px;letter-spacing:.02em}
+.top .t{max-width:560px;margin:0 auto} .top small{opacity:.8;font-size:13px;letter-spacing:.02em}
 .top h1{font-size:23px;margin:6px 0 6px} .top p{margin:0;font-size:14px;opacity:.9}
-.w{max-width:520px;margin:-30px auto 0;padding:0 14px 110px}
+.w{max-width:560px;margin:-30px auto 0;padding:0 14px 110px}
 .c{background:#fff;border-radius:16px;padding:16px 16px 18px;margin-bottom:12px;box-shadow:0 1px 3px rgba(20,33,61,.06)}
 .h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin-bottom:6px}
 .h b{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px;align-items:center;justify-content:center}
@@ -23,7 +23,7 @@ textarea{min-height:70px;resize:vertical} .row{display:flex;gap:10px} .row>div{f
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#39414f;margin:0;font-weight:400}
 .agree input{width:24px;height:24px;min-height:0;flex:0 0 24px;margin-top:1px;accent-color:var(--acc)}
 .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(238,241,246,.96);padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-.bar .in{max-width:520px;margin:0 auto}
+.bar .in{max-width:560px;margin:0 auto}
 button{width:100%;font:inherit;font-weight:800;padding:16px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-size:17px;min-height:54px}
 button:disabled{opacity:.55} .msg{text-align:center;margin-top:8px;font-weight:600;font-size:14px} .err{color:#b3261e}
 .done{text-align:center;padding:48px 16px;font-size:20px;font-weight:800;background:#fff;border-radius:16px}
@@ -55,10 +55,10 @@ button:disabled{opacity:.55} .msg{text-align:center;margin-top:8px;font-weight:6
   <label>약력 <span class="s">(한두 줄, 예: ○○초 교사, AI 선도교사)</span></label><textarea id="career"></textarea>
 </div>
 <div class="c">
-  <div class="h"><b>4</b>사본 사진 <span class="s">휴대폰으로 찍어 올리면 됩니다</span></div>
+  <div class="h"><b>4</b>신분증·통장 사본 <span class="s">사진이나 스캔 파일(jpg·png·pdf)</span></div><p class="s" style="margin:0 0 4px">칸을 눌러 파일을 고르거나, 파일을 칸 위로 끌어다 놓으세요. 휴대폰이면 바로 찍어도 됩니다.</p>
   <div class="ph">
-    <label class="up" id="idl"><span class="ic">🪪</span>신분증<span class="s">주민증 또는 면허증</span><input type="file" id="idf" accept="image/*"><img id="idp" hidden></label>
-    <label class="up" id="bkl"><span class="ic">🏦</span>통장<span class="s">계좌번호 보이는 면</span><input type="file" id="bkf" accept="image/*"><img id="bkp" hidden></label>
+    <label class="up" id="idl"><span class="ic">🪪</span>신분증<span class="s">주민증 또는 면허증</span><input type="file" id="idf" accept="image/*,application/pdf"><img id="idp" hidden></label>
+    <label class="up" id="bkl"><span class="ic">🏦</span>통장<span class="s">계좌번호 보이는 면</span><input type="file" id="bkf" accept="image/*,application/pdf"><img id="bkp" hidden></label>
   </div>
 </div>
 <div class="c"><label class="agree"><input type="checkbox" id="agree"><span>강사료·자문료 지급과 소득 신고를 위한 사업단 제출 서류 작성에 위 정보를 쓰는 데 동의합니다. 서류 제출과 지급이 끝나면 지웁니다.</span></label></div>
@@ -74,7 +74,17 @@ fetch(API+"?action=people&k="+encodeURIComponent(KEY),{credentials:"omit"}).then
 $("name").onchange=()=>{const n=$("name").value; const p=PEOPLE.find(x=>x[0]===n); if(!p)return; $("org").value=p[1];$("pos").value=p[2]; if(!$("holder").value)$("holder").value=n};
 $("rrn").oninput=e=>{let v=e.target.value.replace(/\D/g,"").slice(0,13); e.target.value=v.length>6?v.slice(0,6)+"-"+v.slice(6):v};
 function shrink(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.85))};im.src=r.result};r.readAsDataURL(file)}
-[["idf","idp","id","idl"],["bkf","bkp","bk","bkl"]].forEach(([f,p,k,l])=>$(f).onchange=e=>{const file=e.target.files[0]; if(!file)return; shrink(file,u=>{img[k]=u;$(p).src=u;$(p).hidden=false;$(l).classList.add("done")})});
+function take(file,p,k,l){ if(!file)return;
+  const ok=()=>{$(l).classList.add("done")};
+  if(file.type==="application/pdf"){ if(file.size>15e6){alert("PDF가 너무 큽니다(15MB 이하).");return}
+    const r=new FileReader(); r.onload=()=>{img[k]=r.result; $(p).hidden=true; $(l).querySelector(".s").textContent="📄 "+file.name; ok()}; r.readAsDataURL(file); return; }
+  if(!/^image\//.test(file.type)){alert("사진(jpg·png)이나 PDF만 올릴 수 있어요.");return}
+  shrink(file,u=>{img[k]=u;$(p).src=u;$(p).hidden=false;ok()}); }
+[["idf","idp","id","idl"],["bkf","bkp","bk","bkl"]].forEach(([f,p,k,l])=>{
+  $(f).onchange=e=>take(e.target.files[0],p,k,l);
+  const box=$(l); ["dragover","dragenter"].forEach(ev=>box.addEventListener(ev,e=>{e.preventDefault();box.style.borderColor="#2f5bd3"}));
+  box.addEventListener("dragleave",()=>box.style.borderColor="");
+  box.addEventListener("drop",e=>{e.preventDefault();box.style.borderColor="";take(e.dataTransfer.files[0],p,k,l)}); });
 $("go").onclick=()=>{
   const d={key:KEY,agree:$("agree").checked,idImg:img.id,bankImg:img.bk};
   ["name","org","pos","rrn","phone","office","email","addr","bank","acct","holder","career"].forEach(k=>d[k]=$(k).value);
