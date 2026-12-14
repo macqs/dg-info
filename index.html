@@ -29,7 +29,7 @@ button:disabled{opacity:.55} .msg{text-align:center;margin-top:8px;font-weight:6
 .done{text-align:center;padding:48px 16px;font-size:20px;font-weight:800;background:#fff;border-radius:16px}
 .done .big{font-size:44px;display:block;margin-bottom:8px}
 .lock{font-size:12px;color:var(--sub);text-align:center;margin-top:6px}
-</style></head><body><div class="top"><div class="t"><small>찾아가는 학교 컨설팅 · 대구 4개교</small><h1>강사·코디 인적사항</h1><p>강사료·자문료 서류에만 씁니다. 한 번만 적으시면 서류는 대표 코디가 채웁니다. (약 3분)</p></div></div><div class="w">
+</style></head><body><div class="top"><div class="t"><small>찾아가는 학교 컨설팅 · 대구 4개교</small><h1>강사·코디 인적사항</h1><p>강사료·자문료 서류에만 씁니다. 한 번만 적으시면 서류는 대표 코디가 채웁니다. (약 2분)</p></div></div><div class="w">
 <div id="bad" hidden>
   <div class="done"><span class="big">🔗</span>링크가 맞지 않습니다.<br><span class="s">받은 링크를 그대로 눌러 주세요.</span></div>
 </div><div id="app" hidden>
@@ -38,24 +38,25 @@ button:disabled{opacity:.55} .msg{text-align:center;margin-top:8px;font-weight:6
   <div class="h"><b>1</b>누구신가요</div>
   <label>성함</label>
   <select id="name"><option value="">선택해 주세요</option></select>
-  <input type="hidden" id="org"><input type="hidden" id="pos"><p id="who" class="s" style="margin:8px 2px 0" hidden></p>
+  <input type="hidden" id="org"><input type="hidden" id="pos"><input type="hidden" id="holder"><p id="who" class="s" style="margin:8px 2px 0" hidden></p>
 </div>
 <div class="c">
-  <div class="h"><b>2</b>연락처·주소</div>
-  <label>주민등록번호</label><input id="rrn" inputmode="numeric" placeholder="000000-0000000" maxlength="14">
-  <div class="row"><div><label>휴대전화</label><input id="phone" inputmode="tel" placeholder="010-0000-0000"></div>
-  <div><label>사무실 전화 <span class="s">(없으면 비움)</span></label><input id="office" inputmode="tel"></div></div>
-  <label>이메일</label><input id="email" inputmode="email">
-  <label>주소</label><input id="addr">
+  <div class="h"><b>2</b>본인 확인·입금 계좌</div>
+  <label>주민등록번호</label><input id="rrn" inputmode="numeric" placeholder="000000-0000000" maxlength="14" autocomplete="off">
+  <label>휴대전화</label><input id="phone" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
+  <div class="row"><div style="flex:.7"><label>은행</label><input id="bank" list="banks" placeholder="예: 농협" autocomplete="off"></div><div><label>계좌번호</label><input id="acct" inputmode="numeric" autocomplete="off"></div></div>
+  <p class="s" style="margin:6px 2px 0">예금주는 본인 이름으로 들어갑니다.</p>
+  <datalist id="banks"><option>농협</option><option>국민</option><option>신한</option><option>우리</option><option>하나</option><option>기업</option><option>대구</option><option>iM뱅크</option><option>우체국</option><option>새마을금고</option><option>신협</option><option>카카오뱅크</option><option>토스뱅크</option><option>SC제일</option><option>부산</option><option>경남</option></datalist>
+</div>
+<div class="c" id="coordBox" hidden>
+  <div class="h"><b>+</b>코디네이터만 <span class="s">자문내역서에 들어갑니다</span></div>
+  <label>이메일</label><input id="email" inputmode="email" autocomplete="email">
+  <label>주소 <span class="s">주민등록상 주소</span></label><input id="addr" autocomplete="street-address">
+  <label>사무실 전화 <span class="s">(없으면 비움)</span></label><input id="office" inputmode="tel">
+  <label>약력 <span class="s">(한두 줄, 비우면 「소속 교사」로 들어감)</span></label><textarea id="career"></textarea>
 </div>
 <div class="c">
-  <div class="h"><b>3</b>입금 계좌·약력</div>
-  <div class="row"><div style="flex:.6"><label>은행</label><input id="bank"></div><div><label>계좌번호</label><input id="acct" inputmode="numeric"></div></div>
-  <label>예금주</label><input id="holder">
-  <label>약력 <span class="s">(한두 줄, 예: ○○초 교사, AI 선도교사)</span></label><textarea id="career"></textarea>
-</div>
-<div class="c">
-  <div class="h"><b>4</b>신분증·통장 사본 <span class="s">사진이나 스캔 파일(jpg·png·pdf)</span></div><p class="s" style="margin:0 0 4px">칸을 눌러 파일을 고르거나, 파일을 칸 위로 끌어다 놓으세요. 휴대폰이면 바로 찍어도 됩니다.</p>
+  <div class="h"><b>3</b>신분증·통장 사본 <span class="s">사진이나 스캔 파일(jpg·png·pdf)</span></div><p class="s" style="margin:0 0 4px">칸을 눌러 파일을 고르거나, 파일을 칸 위로 끌어다 놓으세요. 휴대폰이면 바로 찍어도 됩니다.</p>
   <div class="ph">
     <label class="up" id="idl"><span class="ic">🪪</span>신분증<span class="s">주민증 또는 면허증</span><input type="file" id="idf" accept="image/*,application/pdf"><img id="idp" hidden></label>
     <label class="up" id="bkl"><span class="ic">🏦</span>통장<span class="s">계좌번호 보이는 면</span><input type="file" id="bkf" accept="image/*,application/pdf"><img id="bkp" hidden></label>
@@ -71,7 +72,7 @@ fetch(API+"?action=people&k="+encodeURIComponent(KEY),{credentials:"omit"}).then
   PEOPLE=r.people; $("app").hidden=false;
   PEOPLE.forEach(p=>{const o=document.createElement("option");o.textContent=p[0];$("name").appendChild(o)});
 }).catch(()=>{$("bad").hidden=false});
-$("name").onchange=()=>{const n=$("name").value; const p=PEOPLE.find(x=>x[0]===n); if(!p)return; $("org").value=p[1];$("pos").value=p[2]; $("who").textContent="소속: "+p[1]+" · "+p[2]; $("who").hidden=false; if(!$("holder").value)$("holder").value=n};
+$("name").onchange=()=>{const n=$("name").value; const p=PEOPLE.find(x=>x[0]===n); if(!p)return; $("org").value=p[1];$("pos").value=p[2]; $("who").textContent="소속: "+p[1]+" · "+p[2]; $("who").hidden=false; $("coordBox").hidden=p[3]!=="coord"; $("holder").value=n};
 $("rrn").oninput=e=>{let v=e.target.value.replace(/\D/g,"").slice(0,13); e.target.value=v.length>6?v.slice(0,6)+"-"+v.slice(6):v};
 function shrink(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.85))};im.src=r.result};r.readAsDataURL(file)}
 function take(file,p,k,l){ if(!file)return;
@@ -87,7 +88,8 @@ function take(file,p,k,l){ if(!file)return;
   box.addEventListener("drop",e=>{e.preventDefault();box.style.borderColor="";take(e.dataTransfer.files[0],p,k,l)}); });
 $("go").onclick=()=>{
   const d={key:KEY,agree:$("agree").checked,idImg:img.id,bankImg:img.bk};
-  ["name","org","pos","rrn","phone","office","email","addr","bank","acct","holder","career"].forEach(k=>d[k]=$(k).value);
+  ["name","org","pos","rrn","phone","office","email","addr","bank","acct","holder","career"].forEach(k=>d[k]=($(k)||{}).value||""); if(!d.career&&!$("coordBox").hidden) d.career=d.org+" "+d.pos;
+  if(!d.name){$("msg").className="msg err";$("msg").textContent="이름을 먼저 골라 주세요.";return}
   $("go").disabled=true;$("msg").className="msg";$("msg").textContent="보내는 중… 사진이 올라가는 데 30초~1분 걸릴 수 있어요. 창을 닫지 말아 주세요.";
   const fail=m=>{$("go").disabled=false;$("msg").className="msg err";$("msg").textContent=m};
   fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)})
