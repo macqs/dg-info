@@ -35,9 +35,8 @@ button:disabled{opacity:.55} .msg{text-align:center;margin-top:8px;font-weight:6
 </div><div id="app" hidden>
 <div id="f">
 <div class="c">
-  <div class="h"><b>1</b>누구신가요</div>
-  <label>성함</label>
-  <select id="name"><option value="">선택해 주세요</option></select>
+  <div class="h"><b>1</b>성함</div>
+  <input id="name" placeholder="띄어쓰기 없이 (예: 홍길동)" autocomplete="name" maxlength="10">
   <input type="hidden" id="org"><input type="hidden" id="pos"><input type="hidden" id="holder"><p id="who" class="s" style="margin:8px 2px 0" hidden></p>
 </div>
 <div class="c">
@@ -66,13 +65,17 @@ button:disabled{opacity:.55} .msg{text-align:center;margin-top:8px;font-weight:6
 <div class="bar"><div class="in"><button id="go">보내기</button><div id="msg" class="msg"></div><div class="lock">🔒 보낸 내용은 대표 코디만 볼 수 있습니다</div></div></div>
 </div>
 <script>
-const API="https://script.google.com/macros/s/AKfycbz9U7pDkJLatuiZ95h6Q46qzU3DTyOUgPC6s3ukAtswKwFVn2sORILJUTPdKT8eo0k/exec"; const KEY=new URLSearchParams(location.search).get("k")||""; const $=id=>document.getElementById(id); const img={id:"",bk:""}; let PEOPLE=[];
-fetch(API+"?action=people&k="+encodeURIComponent(KEY),{credentials:"omit"}).then(r=>r.json()).then(r=>{
-  if(!r.ok){$("bad").hidden=false;return}
-  PEOPLE=r.people; $("app").hidden=false;
-  PEOPLE.forEach(p=>{const o=document.createElement("option");o.textContent=p[0];$("name").appendChild(o)});
-}).catch(()=>{$("bad").hidden=false});
-$("name").onchange=()=>{const n=$("name").value; const p=PEOPLE.find(x=>x[0]===n); if(!p)return; $("org").value=p[1];$("pos").value=p[2]; $("who").textContent="소속: "+p[1]+" · "+p[2]; $("who").hidden=false; $("coordBox").hidden=p[3]!=="coord"; $("holder").value=n};
+const API="https://script.google.com/macros/s/AKfycbz9U7pDkJLatuiZ95h6Q46qzU3DTyOUgPC6s3ukAtswKwFVn2sORILJUTPdKT8eo0k/exec"; const KEY=new URLSearchParams(location.search).get("k")||""; const $=id=>document.getElementById(id); const img={id:"",bk:""}; 
+fetch(API+"?action=check&k="+encodeURIComponent(KEY),{credentials:"omit"}).then(r=>r.json()).then(r=>{
+  if(!r.ok){$("bad").hidden=false;return} $("app").hidden=false; }).catch(()=>{$("bad").hidden=false});
+let found=null, tmr=null;
+$("name").oninput=()=>{ const n=$("name").value.replace(/\s+/g,""); found=null; $("who").hidden=true; $("coordBox").hidden=true; clearTimeout(tmr);
+  if(n.length<2) return;
+  tmr=setTimeout(()=>fetch(API+"?action=find&k="+encodeURIComponent(KEY)+"&name="+encodeURIComponent(n),{credentials:"omit"}).then(r=>r.json()).then(r=>{
+    if($("name").value.replace(/\s+/g,"")!==n) return;
+    if(r.ok){ found=r; $("org").value=r.org; $("pos").value=r.pos; $("holder").value=r.name; $("who").textContent="✓ "+r.org+" · "+r.pos; $("who").style.color="#1e7a46"; $("coordBox").hidden=!r.coord; }
+    else { $("who").textContent="명단에 없는 이름입니다. 띄어쓰기 없이 성함을 정확히 적어 주세요."; $("who").style.color="#b3261e"; }
+    $("who").hidden=false; }),400); };
 $("rrn").oninput=e=>{let v=e.target.value.replace(/\D/g,"").slice(0,13); e.target.value=v.length>6?v.slice(0,6)+"-"+v.slice(6):v};
 function shrink(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.85))};im.src=r.result};r.readAsDataURL(file)}
 function take(file,p,k,l){ if(!file)return;
@@ -89,7 +92,8 @@ function take(file,p,k,l){ if(!file)return;
 $("go").onclick=()=>{
   const d={key:KEY,agree:$("agree").checked,idImg:img.id,bankImg:img.bk};
   ["name","org","pos","rrn","phone","office","email","addr","bank","acct","holder","career"].forEach(k=>d[k]=($(k)||{}).value||""); if(!d.career&&!$("coordBox").hidden) d.career=d.org+" "+d.pos;
-  if(!d.name){$("msg").className="msg err";$("msg").textContent="이름을 먼저 골라 주세요.";return}
+  if(!found){$("msg").className="msg err";$("msg").textContent="성함을 띄어쓰기 없이 정확히 적어 주세요.";return}
+  d.name=found.name;
   $("go").disabled=true;$("msg").className="msg";$("msg").textContent="보내는 중… 사진이 올라가는 데 30초~1분 걸릴 수 있어요. 창을 닫지 말아 주세요.";
   const fail=m=>{$("go").disabled=false;$("msg").className="msg err";$("msg").textContent=m};
   fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)})
