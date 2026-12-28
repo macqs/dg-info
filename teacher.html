@@ -38,16 +38,20 @@ button:disabled{opacity:.55} .msg{text-align:center;margin-top:8px;font-weight:6
 #pad{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--sub);pointer-events:none}.hint[hidden]{display:none}
 button.sub{width:auto;min-height:44px;padding:8px 16px;font-size:15px;background:#e8ecf4;color:var(--ink);margin-top:8px}
 #draft{min-height:430px;line-height:1.7}details{border:1px solid var(--line);border-radius:11px;padding:4px 12px;margin:8px 0;font-size:14px;color:#39414f}summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--ink)}.agree{min-height:44px;align-items:center}.agree.miss{color:#b3261e}
-</style></head><body><div class="top"><div class="t"><small>찾아가는 학교 컨설팅 · 대구 4개교</small><h1>학교 담당 선생님 자문내역서</h1><p>글을 읽고 고쳐 주시면 서류는 코디네이터가 채웁니다. (약 5분) 신분증과 통장 사진을 준비해 주세요.</p></div></div><div class="w">
+</style></head><body><div class="top"><div class="t"><small>찾아가는 학교 컨설팅 · 대구 4개교</small><h1>학교 담당 선생님 자문내역서</h1><p>한 번만 적어 주시면 서류 작성은 코디네이터가 끝까지 합니다. (약 5분) 신분증과 통장 사진을 준비해 주세요.</p></div></div><div class="w">
 <div id="bad" hidden><div class="done"><span class="big">🔗</span><span id="badT">링크가 맞지 않습니다.</span><br><span class="s" id="badS">받은 링크를 그대로 눌러 주세요.</span></div></div>
 <div id="app" hidden><div id="f">
 <div class="c"><div class="h"><b>1</b>성함</div><input id="name" aria-label="성함" placeholder="띄어쓰기 없이 (예: 홍길동)" autocomplete="name" maxlength="10"><p id="who" class="s" role="status" style="margin:8px 2px 0" hidden></p></div>
 <div id="rest" hidden>
 <div class="c"><div class="h"><b>2</b>자문 내용</div>
-  <p class="s" style="margin:0 0 6px">미리 써 둔 글입니다. <b style="color:var(--ink)">달라진 점, 만족한 점, 바라는 점, 계획은 코디네이터가 제안한 문장</b>이니 선생님 생각과 다르면 고쳐 주세요. 연수 뒤에 실제로 써 보신 일이 있으면 한 줄 더해 주셔도 좋습니다.</p>
+  <p class="s" style="margin:0 0 6px">미리 써 둔 글입니다. <b style="color:var(--ink)">달라진 점, 만족한 점, 바라는 점, 계획은 코디네이터가 제안한 문장</b>이니 선생님 생각과 다르면 고쳐 주세요. 연수 뒤에 실제로 써 보신 일이 있으면 한 줄 더해 주셔도 좋습니다. 적어 주신 글과 사진은 우리 학교 변화여정보고서에도 담습니다.</p>
   <textarea id="draft" aria-label="자문 내용" maxlength="8000"></textarea><button class="sub" id="undo" type="button">처음 글로 되돌리기</button>
   <div class="row"><div style="flex:.6"><label for="pos">직급</label><input id="pos"></div><div><label for="period">자문기간</label><input id="period"></div></div></div>
-<div class="c"><div class="h"><b>3</b>인적사항·입금 계좌</div>
+<div class="c"><div class="h"><b>3</b>수업·연수 사진 <span class="s">있으면 4장까지, 없으면 넘어가세요</span></div>
+  <p class="s" style="margin:0 0 6px">학생 AI 수업이나 연수 뒤 수업 모습이면 좋습니다. 아이들 얼굴이 크게 나오지 않은 사진으로 골라 주세요.</p>
+  <label class="up" id="phl" style="border:2px dashed #c4cbd8;border-radius:14px;padding:12px;text-align:center;font-weight:700;cursor:pointer;margin:0">📷 사진 고르기<input type="file" id="phf" accept="image/*" multiple style="position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0"></label>
+  <div id="phs" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div></div>
+<div class="c"><div class="h"><b>4</b>인적사항·입금 계좌</div>
   <label for="rrn">주민등록번호</label><input id="rrn" inputmode="numeric" placeholder="000000-0000000" maxlength="14" autocomplete="off">
   <label for="phone">휴대전화</label><input id="phone" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
   <label for="office">사무실 전화 <span class="s">(없으면 비움)</span></label><input id="office" inputmode="tel">
@@ -56,11 +60,11 @@ button.sub{width:auto;min-height:44px;padding:8px 16px;font-size:15px;background
   <div class="row"><div style="flex:.7"><label for="bank">은행</label><input id="bank" list="banks" placeholder="예: 농협" autocomplete="off"></div><div><label for="acct">계좌번호</label><input id="acct" inputmode="numeric" autocomplete="off"></div></div>
   <p class="s" style="margin:6px 2px 0">본인 이름의 계좌여야 합니다.</p><datalist id="banks"><option>농협</option><option>국민</option><option>신한</option><option>우리</option><option>하나</option><option>기업</option><option>대구</option><option>iM뱅크</option><option>우체국</option><option>새마을금고</option><option>신협</option><option>카카오뱅크</option><option>토스뱅크</option><option>SC제일</option><option>부산</option><option>경남</option></datalist>
   <label for="career">약력 <span class="s">(두세 줄, 예: ○○초 교사 · 교직 경력 · 맡은 업무)</span></label><textarea id="career" maxlength="500"></textarea></div>
-<div class="c"><div class="h"><b>4</b>신분증·통장 사본 <span class="s">사진이나 스캔 파일(jpg·png·pdf)</span></div><div class="ph">
+<div class="c"><div class="h"><b>5</b>신분증·통장 사본 <span class="s">사진이나 스캔 파일(jpg·png·pdf)</span></div><div class="ph">
     <label class="up" id="idl"><span class="ic">🪪</span>신분증<span class="s">주민증 또는 면허증</span><input type="file" id="idf" accept="image/*,application/pdf"><img id="idp" hidden></label>
     <label class="up" id="bkl"><span class="ic">🏦</span>통장<span class="s">계좌번호 보이는 면</span><input type="file" id="bkf" accept="image/*,application/pdf"><img id="bkp" hidden></label>
   </div></div>
-<div class="c"><div class="h"><b>5</b>동의 <span class="s">사업단 양식의 동의서와 같은 내용입니다</span></div>
+<div class="c"><div class="h"><b>6</b>동의 <span class="s">사업단 양식의 동의서와 같은 내용입니다</span></div>
   <details><summary>개인정보 수집·이용 내용 보기</summary><p>목적: 인건비/수당 지급<br>항목: 성명, 주민등록번호, 주소, 전화번호, 휴대폰번호, 이메일, 추가연락처, 학력정보(최종학력구분), 인건비/수당 지급 계좌정보<br>보유 및 이용 기간: 10년</p></details>
   <label class="agree"><input type="checkbox" id="agree1"><span>개인정보 수집·이용에 동의합니다.</span></label>
   <details><summary>고유식별정보 수집·이용 내용 보기</summary><p>인건비/수당 지급을 위해 고유식별정보(주민등록번호, 외국인등록번호, 여권번호)를 수집합니다.<br>근거 법령: 소득세법 제164조(지급명세서의 제출)</p></details>
@@ -68,7 +72,7 @@ button.sub{width:auto;min-height:44px;padding:8px 16px;font-size:15px;background
   <details><summary>제3자 제공 내용 보기</summary><p>받는 곳: 국세청 등 세무기관 및 정부 유관기관<br>목적: 참여인력 현황 및 참여자격 관리, 기타소득신고자료 제출(성명, 주민번호만 활용)<br>항목: 위 개인정보 항목과 같음<br>보유 기간: 처리목적 달성 시까지 / 집행서류 보관기관까지</p></details>
   <label class="agree"><input type="checkbox" id="agree3"><span>제3자 제공에 동의합니다.</span></label>
   <p class="s">동의하지 않으실 수 있으며, 그 경우 자문료 지급이 어렵습니다. 코디네이터가 모아 둔 사본은 서류 제출과 지급이 끝나면 지웁니다.</p></div>
-<div class="c"><div class="h"><b>6</b>서명 <span class="s">손가락이나 마우스로</span></div>
+<div class="c"><div class="h"><b>7</b>서명 <span class="s">손가락이나 마우스로</span></div>
   <div class="pad" id="padBox"><canvas id="pad" aria-label="서명 칸"></canvas><div class="hint" id="hint">여기에 서명해 주세요</div></div><button class="sub" id="clear" type="button">지우기</button>
   <p class="s" style="margin:8px 2px 0">이 서명은 자문내역서 첫 쪽과 개인정보 동의서, 두 곳에만 넣습니다.</p></div>
 <div class="bar"><div class="in"><button id="go" type="button">보내기</button><div id="msg" class="msg" role="status"></div><div class="lock">🔒 보낸 내용은 코디네이터만 볼 수 있습니다</div></div></div>
@@ -87,6 +91,8 @@ $("name").oninput=()=>{ const n=$("name").value.replace(/\s+/g,""); if(found&&n=
    }).catch(()=>{ $("who").textContent="연결하지 못했습니다. 다시 적어 주세요."; $("who").style.color="#b3261e"; }); },500); };
 $("undo").onclick=()=>{ if(found&&($("draft").value===found.draft||confirm("고친 글을 지우고 처음 글로 되돌릴까요?"))) $("draft").value=found.draft };
 $("rrn").oninput=e=>{let v=e.target.value.replace(/\D/g,"").slice(0,13); e.target.value=v.length>6?v.slice(0,6)+"-"+v.slice(6):v};
+let photos=[]; function drawPh(){ $("phs").replaceChildren(...photos.map((u,i)=>{const b=document.createElement("button");b.type="button";b.className="sub";b.style.cssText="padding:4px;margin:0;font-size:13px";b.setAttribute("aria-label","사진 "+(i+1)+" 빼기");const m=new Image();m.src=u;m.style.cssText="height:72px;display:block;border-radius:8px";b.append(m,"빼기");b.onclick=()=>{photos.splice(i,1);drawPh()};return b})) }
+$("phf").onchange=e=>{ const fs=[...e.target.files].filter(f=>/^image\//.test(f.type)); if(photos.length+fs.length>4) alert("사진은 4장까지 보낼 수 있어요. 앞의 4장만 넣습니다."); fs.slice(0,4-photos.length).forEach(f=>shrink(f,u=>{ if(photos.length<4){photos.push(u);drawPh()} })); e.target.value=""; };
 function shrink(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.85))};im.src=r.result};r.readAsDataURL(file)}
 function take(file,p,k,l){ if(!file)return;
   const ok=()=>{$(l).classList.add("done")};
@@ -121,7 +127,7 @@ function trimmed(){ // 서명 둘레만 잘라 투명 PNG로
 
 $("go").onclick=()=>{
   const fail=m=>{$("go").disabled=false;$("msg").className="msg err";$("msg").textContent=m};
-  const d={type:"teacher",key:KEY,name:found.name,idImg:img.id,bankImg:img.bk,sig:inked?trimmed():""};
+  const d={type:"teacher",key:KEY,name:found.name,idImg:img.id,bankImg:img.bk,sig:inked?trimmed():"",photos};
   ["pos","period","draft","rrn","phone","office","email","addr","bank","acct","career"].forEach(k=>d[k]=$(k).value);
   [1,2,3].forEach(i=>d["agree"+i]=$("agree"+i).checked);
   document.querySelectorAll(".miss").forEach(x=>x.classList.remove("miss"));
