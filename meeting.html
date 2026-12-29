@@ -11,9 +11,8 @@
 .h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin-bottom:8px}
 .h b{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px;align-items:center;justify-content:center}
 .s{color:var(--sub);font-size:13px;font-weight:400}
-input{width:100%;font:inherit;padding:12px 13px;border:1.5px solid var(--line);border-radius:11px;background:#fbfcfe;min-height:48px}
-input:focus{outline:none;border-color:var(--acc);background:#fff;box-shadow:0 0 0 3px rgba(47,91,211,.12)}
-#who{font-size:14px;margin-top:6px;font-weight:600}
+select{width:100%;font:inherit;padding:12px 13px;border:1.5px solid var(--line);border-radius:11px;background:#fbfcfe;min-height:48px}
+select:focus{outline:none;border-color:var(--acc);background:#fff;box-shadow:0 0 0 3px rgba(47,91,211,.12)}
 .pad{position:relative;border:2px dashed #c4cbd8;border-radius:14px;background:#fff;touch-action:none}
 .pad canvas{display:block;width:100%;height:220px;border-radius:12px;cursor:crosshair}
 .pad .hint[hidden]{display:none!important}.pad .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#a3abba;font-size:15px;pointer-events:none}
@@ -34,8 +33,7 @@ button:disabled{opacity:.55}
 <div id="bad" class="done" hidden><span class="big">🔗</span>링크가 맞지 않습니다.<br><span class="s">받은 링크를 그대로 눌러 주세요.</span></div>
 <div id="app" hidden><div id="f">
 <div class="c"><div class="h"><b>1</b>성함</div>
-  <input id="name" autocomplete="name" placeholder="띄어쓰기 없이 성함">
-  <div id="who" hidden></div></div>
+  <select id="name"><option value="">이름을 골라 주세요</option></select></div>
 <div class="c"><div class="h"><b>2</b>서명 <span class="s">손가락이나 마우스로</span></div>
   <div class="pad" id="padBox"><canvas id="pad"></canvas><div class="hint" id="hint">여기에 서명해 주세요</div></div>
   <div class="row"><button id="clear" type="button">지우기</button><button id="go" type="button">보내기</button></div>
@@ -46,15 +44,8 @@ button:disabled{opacity:.55}
 <script>
 const API="https://script.google.com/macros/s/AKfycbz9U7pDkJLatuiZ95h6Q46qzU3DTyOUgPC6s3ukAtswKwFVn2sORILJUTPdKT8eo0k/exec";
 const KEY=new URLSearchParams(location.search).get("k")||""; const $=id=>document.getElementById(id);
-fetch(API+"?action=pcheck&k="+encodeURIComponent(KEY),{credentials:"omit"}).then(r=>r.json()).then(r=>{ if(!r.ok){$("bad").hidden=false;return} $("app").hidden=false; $("ttl").textContent=r.title; $("when").textContent=r.when; fit(); }).catch(()=>{$("bad").hidden=false});
-let found=null,tmr=null;
-$("name").oninput=()=>{ const n=$("name").value.replace(/\s+/g,""); found=null; $("who").hidden=true; $("name").classList.remove("miss"); clearTimeout(tmr);
-  if(n.length<2) return;
-  tmr=setTimeout(()=>fetch(API+"?action=pfind&k="+encodeURIComponent(KEY)+"&name="+encodeURIComponent(n),{credentials:"omit"}).then(r=>r.json()).then(r=>{
-    if($("name").value.replace(/\s+/g,"")!==n) return;
-    if(r.ok){found=r;$("who").textContent="✓ "+r.org;$("who").style.color="#1e7a46"}
-    else{$("who").textContent="명단에 없는 이름입니다. 띄어쓰기 없이 성함을 정확히 적어 주세요.";$("who").style.color="#b3261e"}
-    $("who").hidden=false;}),400); };
+fetch(API+"?action=pcheck&k="+encodeURIComponent(KEY),{credentials:"omit"}).then(r=>r.json()).then(r=>{ if(!r.ok){$("bad").hidden=false;return} for(const n of r.names){const o=document.createElement("option");o.value=o.textContent=n;$("name").append(o)} $("app").hidden=false; $("ttl").textContent=r.title; $("when").textContent=r.when; fit(); }).catch(()=>{$("bad").hidden=false});
+$("name").onchange=()=>$("name").classList.remove("miss");
 const cv=$("pad"), ctx=cv.getContext("2d"); let drawing=false, inked=false, last=null;
 function fit(){ const r=cv.getBoundingClientRect(), dpr=Math.max(1,window.devicePixelRatio||1);
   if(!r.width) return; const keep=inked?cv.toDataURL():null;
@@ -76,11 +67,11 @@ function trimmed(){ // 서명 둘레만 잘라 투명 PNG로
   return o.toDataURL("image/png"); }
 $("go").onclick=()=>{
   const fail=m=>{$("go").disabled=false;$("msg").className="msg err";$("msg").textContent=m};
-  if(!found){$("name").classList.add("miss");$("name").focus();return fail("성함을 띄어쓰기 없이 정확히 적어 주세요.")}
+  if(!$("name").value){$("name").classList.add("miss");$("name").focus();return fail("이름을 골라 주세요.")}
   if(!inked){$("padBox").classList.add("miss");return fail("서명 칸에 서명해 주세요.")}
   const sig=trimmed(); if(!sig) return fail("서명 칸에 서명해 주세요.");
   $("go").disabled=true;$("msg").className="msg";$("msg").textContent="보내는 중…";
-  fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"plcsign",key:KEY,name:found.name,sig})})
+  fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"plcsign",key:KEY,name:$("name").value,sig})})
    .then(r=>r.json()).then(r=>{ if(!r.ok) return fail(r.error||"보내지 못했습니다. 다시 눌러 주세요.");
      $("f").innerHTML='<div class="done"><span class="big">✅</span>'+r.msg+'</div>';scrollTo(0,0)})
    .catch(()=>fail("인터넷 연결을 확인하고 다시 눌러 주세요."));
